@@ -5,15 +5,15 @@ const CHARACTER={name:"ECHO",role:"Mission Handler",avatar:"",fallback:""};
    MISSION DATA (all 15)
    ============================================================ */
 const LEVELS=[
- {icon:"key-round",title:"Credential Forge",diff:"beginner",gameType:"forge",desc:"Build a password live.",modeLabel:"PASSWORD FORGE",objective:"Forge a password that hits all 5 requirements",howTo:"Tap keys to build. Strength meter rises as you meet requirements.",brief:"Weak credentials are exploited first. Forge one that holds.",takeaway:"Strong, unique passwords are your first line of defence.",
+ {icon:"key-round",title:"Credential Forge",diff:"beginner",gameType:"forge",desc:"Build a strong password from scratch.",modeLabel:"PASSWORD FORGE",objective:"Forge a password that hits all 5 requirements",howTo:"Tap keys to build. Strength meter rises as you meet requirements.",brief:"Weak credentials are exploited first. Forge one that holds.",takeaway:"Strong, unique passwords are your first line of defence.",
   reqs:[{id:"len",label:"At least 12 characters",test:p=>p.length>=12},{id:"upper",label:"Includes uppercase",test:p=>/[A-Z]/.test(p)},{id:"lower",label:"Includes lowercase",test:p=>/[a-z]/.test(p)},{id:"num",label:"Includes a number",test:p=>/[0-9]/.test(p)},{id:"sym",label:"Includes a symbol",test:p=>/[^A-Za-z0-9]/.test(p)}],
   keyRows:[{title:"GOOD CHARACTERS",keys:["g","r","i","f","f","i","n","f","o","r","e","s","t","z","e","b","r","a","M","K","Q","R","X","T","4","7","2","9","!","#","&","%","$","@"]},{title:" WEAK (HURTS)",keys:["password","123456","qwerty","admin","myname"],bad:true}]},
 
- {icon:"mail",title:"Phish Hunt",diff:"beginner",gameType:"scan",desc:"Click the suspicious parts of a phishing email.",modeLabel:"THREAT SCAN",objective:"Find every red flag in this email",howTo:"Click suspicious parts. Correct hits glow green.",brief:"A phishing email just landed. Identify every hostile element.",takeaway:"Phishing runs on urgency and fake senders.",maxMisses:3,
+ {icon:"mail",title:"Phish Hunt",diff:"beginner",gameType:"scan",desc:"Find the warning signs in an email.",modeLabel:"THREAT SCAN",objective:"Find every red flag in this email",howTo:"Click suspicious parts. Correct hits glow green.",brief:"A phishing email just landed. Identify every hostile element.",takeaway:"Phishing runs on urgency and fake senders.",maxMisses:3,
   mock:{type:"email",from:'<span class="threat" data-id="domain">support@amaz0n-deliveries.net</span>',to:"you@example.com",subject:'<span class="threat" data-id="urgency">URGENT: Your account closes in 24 HOURS!</span>',body:'<p>We detected <span class="threat" data-id="vague">unusual activity</span>. Verify your details <span class="threat" data-id="urgency2">within 24 hours</span>.</p><p>Click <span class="threat" data-id="link">http://amaz0n-secure-login.ru/verify</span> and provide <span class="threat" data-id="creds">password and card number</span>.</p>'},
   threats:[{id:"domain",label:"Fake sender domain"},{id:"urgency",label:"Fake urgency subject"},{id:"urgency2",label:"Deadline pressure"},{id:"vague",label:"Vague 'unusual activity'"},{id:"link",label:"Suspicious URL"},{id:"creds",label:"Asks for password/card"}]},
 
- {icon:"wifi",title:"Hostile Networks",diff:"beginner",gameType:"sort",desc:"Sort Wi-Fi networks: trusted or hostile?",modeLabel:"SORT & DROP",objective:"Sort every Wi-Fi network correctly",howTo:"Drag each network into TRUSTED or HOSTILE.",brief:"Two access points are broadcasting near-identical names. Sort genuine from impostor.",takeaway:"Confirm real Wi-Fi names with staff. Use VPN on public networks.",
+ {icon:"wifi",title:"Hostile Networks",diff:"beginner",gameType:"sort",desc:"Decide which Wi-Fi networks to trust.",modeLabel:"SORT & DROP",objective:"Sort every Wi-Fi network correctly",howTo:"Drag each network into TRUSTED or HOSTILE.",brief:"Two access points are broadcasting near-identical names. Sort genuine from impostor.",takeaway:"Confirm real Wi-Fi names with staff. Use VPN on public networks.",
   bins:{safe:"TRUSTED",risk:"HOSTILE"},items:[{t:"Starbucks_Guest",cat:"safe"},{t:"Starbucks-FREE-WiFi-Fast",cat:"risk"},{t:"BTHub-AC4F",cat:"safe"},{t:"BT_Free_Public_WiFi",cat:"risk"},{t:"Airport_Free_WiFi",cat:"safe"},{t:"FREE Airport WiFi - LOGIN",cat:"risk"},{t:"Hilton-Lobby",cat:"safe"},{t:"Hilton_HOTEL_FREE",cat:"risk"}]},
 
  {icon:"camera",title:"Data Leak Control",diff:"beginner",gameType:"sort",desc:"Decide what's safe to post.",modeLabel:"SORT & DROP",objective:"Sort every post into SAFE or RISKY",howTo:"Posts about travel plans, documents = DATA LEAK.",brief:"Civilian targets are about to leak personal data. Triage before posting.",takeaway:"What you post is data. Share less.",
@@ -210,7 +210,7 @@ function applyCharacter(){
   ['homeAvatar','cageAvatar','briefAvatar','gameAvatar','doneAvatar'].forEach(id=>{
     const el = $id(id); if(el) el.innerHTML = avatarHTML();
   });
-  const head='HANDLER :: '+CHARACTER.name;
+  const head='Coach '+CHARACTER.name;
   ['homeCommsHead','cageCommsHead','briefCommsHead','gameCommsHead'].forEach(id=>{
     setText(id, head);
   });
@@ -266,7 +266,7 @@ function updateOverall(){
 
 function tierClass(d){ return d==='beginner' ? 't1' : d==='intermediate' ? 't2' : 't3'; }
 function tierLabel(d){ return d==='beginner'?'TIER 1':d==='intermediate'?'TIER 2':'TIER 3'; }
-function tierName(d){ return d==='beginner'?'TIER 1 · RECRUIT':d==='intermediate'?'TIER 2 · OPERATOR':'TIER 3 · SPECIALIST'; }
+function tierName(d){ return d[0].toUpperCase() + d.slice(1); }
 function isUnlocked(i){ return i===0||i===5||i===10||state.completed.includes(i-1)||state.completed.includes(i); }
 
 function icon(name) {
@@ -274,6 +274,11 @@ function icon(name) {
 }
 
 document.querySelectorAll('[data-icon]').forEach(el => el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon)));
+const available = $id('available');
+available.addEventListener('click', () => {
+  available.setAttribute('aria-pressed', available.getAttribute('aria-pressed') !== 'true');
+  renderMissions();
+});
 const filters = $id('filters');
 filters.addEventListener('click', event => {
   const choice = event.target.closest('button');
@@ -289,12 +294,14 @@ function renderMissions(){
   LEVELS.forEach((lvl, i) => {
     if (difficulty !== 'all' && lvl.diff !== difficulty) return;
     const unlocked = isUnlocked(i);
+    if (!unlocked && available.getAttribute('aria-pressed') === 'true') return;
     const done = state.completed.includes(i);
     const card = document.createElement('button');
-    card.className = 'mission';
+    card.className = 'mission ' + lvl.gameType;
+    if (!unlocked) card.title = 'Complete ' + LEVELS[i - 1].title + ' to unlock';
     card.disabled = !unlocked;
     if (unlocked) card.onclick = () => { sfxClick(); showBrief(i); };
-    const status = done ? `${state.stars[i] || 0}/3 stars` : unlocked ? 'Start' : 'Locked';
+    const status = done ? `${state.stars[i] || 0}/3 stars` : unlocked ? 'Start' : 'After ' + pad2(i);
     card.innerHTML = `
       <span class="missionHead"><span class="tile">${icon(lvl.icon)}</span>Mission ${pad2(i+1)}
       <span class="level ${lvl.diff}">${lvl.diff}</span></span>
@@ -310,9 +317,8 @@ function showBrief(i){
   const lvl = LEVELS[i];
   setText('briefBarNo', 'MISSION '+pad2(i+1)+' / 15');
   setHTML('briefIcon', icon(lvl.icon));
-  setText('briefCodename', 'CODENAME :: '+missionTag(i));
   setText('briefTitle', lvl.title);
-  setText('briefMode', lvl.modeLabel);
+  setText('briefMode', lvl.modeLabel.toLowerCase());
   setText('briefTier', tierName(lvl.diff));
   setText('briefObj', lvl.objective);
   setText('briefHow', lvl.howTo);
@@ -354,7 +360,7 @@ function openMission(i){
 function reactComms(ok){
   const c = $id('gameComms');
   c.className = 'comms js-skip ' + (ok ? 'react-ok' : 'react-no');
-  setText('gameCommsHead', 'HANDLER :: ' + CHARACTER.name + (ok ? ' // SECURE' : ' // ALERT'));
+  setText('gameCommsHead', 'Coach ' + CHARACTER.name + (ok ? ' // SECURE' : ' // ALERT'));
   typeInto($id('gameCommsLine'), ok ? randomItem(RIGHT_LINES) : randomItem(WRONG_LINES));
 }
 
@@ -405,7 +411,7 @@ function endMission(stats){
   setText('repStrength', strength);
   setText('repWatch', watch);
   setText('repIntel', lvl.takeaway);
-  setText('doneCommsHead', 'HANDLER :: '+CHARACTER.name+' // ASSESSMENT');
+  setText('doneCommsHead', 'Coach '+CHARACTER.name+' // ASSESSMENT');
 
   const aL3=['Textbook, operator.','Flawless. I would deploy you tomorrow.'];
   const aL2=['Good work. Polish and you\'re elite.','Solid run. Network is safer.'];

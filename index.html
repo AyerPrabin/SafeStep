@@ -4,7 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SafeStep | Cybersecurity training</title>
+<link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
 <script>
   if ('serviceWorker' in navigator) {
@@ -436,7 +438,7 @@
  <div class="wrap appbar-inner">
   <button class="brand" onclick="goHome()" data-icon="shield-check">SafeStep</button>
   <span class="spacer"></span>
-  <span class="score" data-icon="star"><b id="homeStars">0</b> stars</span>
+  <span class="starCount" data-icon="star"><b id="homeStars">0</b> stars</span>
   <button class="icon-btn" id="soundBtn" onclick="toggleSound()" aria-label="Sound" aria-pressed="true" title="Sound" data-icon="volume-2"></button>
   <button class="icon-btn" onclick="openHelp()" aria-label="Help" title="Help" data-icon="circle-help"></button>
   <button class="icon-btn" onclick="resetProgress()" aria-label="Reset progress" title="Reset progress" data-icon="rotate-ccw"></button>
@@ -456,6 +458,7 @@
  </div>
  <div class="roster">
   <h2>Missions</h2>
+  <button class="available" id="available" aria-pressed="false">Available</button>
   <div id="filters" role="group" aria-label="Difficulty">
    <button aria-pressed="true">All</button>
    <button aria-pressed="false">Beginner</button>
@@ -470,12 +473,11 @@
     <button class="btn" onclick="goHome()" style="margin-bottom:12px;">← Back</button>
     <div class="hud">
       <div class="brief-bar">
-        <span class="bt" id="briefBarTitle">// MISSION BRIEF</span>
+        <span class="bt" id="briefBarTitle">Mission briefing</span>
         <span class="bn" id="briefBarNo">MISSION 01 / 15</span>
       </div>
       <div class="brief-body">
         <div class="brief-icon" id="briefIcon"></div>
-        <div class="brief-codename" id="briefCodename">CODENAME ::</div>
         <h2 id="briefTitle">Mission</h2>
         <div class="comms js-skip" style="margin-top:14px;">
           <div class="av" id="briefAvatar"></div>
@@ -486,13 +488,13 @@
         </div>
         <div class="objgrid">
           <div class="objbox"><div class="ol">Game Mode</div><div class="ov" id="briefMode">—</div></div>
-          <div class="objbox"><div class="ol">Threat Tier</div><div class="ov" id="briefTier">—</div></div>
+          <div class="objbox"><div class="ol">Difficulty</div><div class="ov" id="briefTier">—</div></div>
           <div class="objbox"><div class="ol">Objective</div><div class="ov" id="briefObj" style="font-size:.84rem;">—</div></div>
         </div>
-        <div class="how-to"><div class="ht">// HOW TO PLAY</div><p id="briefHow">—</p></div>
+        <div class="how-to"><div class="ht">How to play</div><p id="briefHow">—</p></div>
         <div class="brief-foot">
-          <span class="hint">// Ready to engage?</span>
-          <button class="btn btn-primary" onclick="deploy()">Deploy</button>
+          <span class="hint"></span>
+          <button class="btn btn-primary" onclick="deploy()">Start mission</button>
         </div>
       </div>
     </div>
@@ -525,7 +527,7 @@
         </div>
         <div id="gameArea"></div>
         <div class="stage-foot">
-          <span class="hint" id="gameHint">// Engage the threat.</span>
+          <span class="hint" id="gameHint"></span>
         </div>
       </div>
     </div>
@@ -542,7 +544,7 @@
     <div class="big-stars" id="doneStars"></div>
     <div class="report-card hud">
       <div class="report-bar">
-        <span class="rb-t">// AFTER-ACTION REPORT</span>
+        <span class="rb-t">Mission report</span>
         <span class="rb-n" id="repMissionLine">M-01 · MISSION</span>
       </div>
       <div class="report-body">
@@ -593,7 +595,7 @@
 
 <div class="modal" id="helpModal">
   <div class="hud modal-card">
-    <h3>Field Manual</h3>
+    <h3>How to play</h3>
     <div class="ml">// HOW THE GAME WORKS</div>
     <div class="help-row"><span class="hn">HOW TO PLAY</span><span>Start at any difficulty. Complete a mission to unlock the next one in that group.</span></div>
     <div class="help-row"><span class="hn">STARS</span><span>3 stars = flawless, based on accuracy. Review intel after each mission to learn the lesson.</span></div>
