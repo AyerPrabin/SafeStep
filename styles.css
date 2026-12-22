@@ -341,7 +341,7 @@ button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 .starCount svg{color:var(--amber);font-size:18px;margin-right:4px}
 .icon-btn,.tile{display:grid;place-items:center;width:39px;height:39px;border-radius:11px;color:var(--text-dim);background:var(--panel-2);font-size:19px}
 .icon-btn:hover,#filters button:hover{color:var(--cyan);background:var(--panel-3)}
-.hero{margin-top:32px;padding:44px;border-radius:24px 24px 0 0;border:1px solid #204c40;background: url(shield.svg) right center/62% 100% no-repeat,#123e34}
+.hero{margin-top:32px;padding:44px;border-radius:24px 24px 0 0;border:1px solid #204c40;background: url(shield.svg?v=5) right center/62% 100% no-repeat,#123e34}
 .eyebrow,.missionHead,.missionFoot{font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:650;color:var(--text-faint)}
 .eyebrow{color:#f2d497;letter-spacing:1.6px}
 .eyebrow svg{font-size:19px}
@@ -490,7 +490,7 @@ h1,h2,.mission strong,.brand{font-weight:800}
  .level{padding:4px 7px}
 }
 @media(max-width:740px){
- .hero{background-size:100% 100%,88% 100%;background-position:center,right -80px center;background-image:linear-gradient(90deg,#123e34 0%,#123e34 32%,transparent 62%),url(shield.svg)}
+ .hero{background-size:100% 100%,88% 100%;background-position:center,right -80px center;background-image:linear-gradient(90deg,#123e34 0%,#123e34 32%,transparent 62%),url(shield.svg?v=5)}
  .hero p{max-width:50%}
  .hero h1 span{display:block}
  .objgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -502,7 +502,7 @@ h1,h2,.mission strong,.brand{font-weight:800}
  .game-hud{gap:5px}
 }
 @media(max-width:540px){
- .hero{background-image:linear-gradient(0deg,#123e34 0%,transparent 27%),url(shield.svg);background-position:top center,top right;background-size:100% 42vw,112% 42vw;background-repeat:no-repeat;padding-top:40vw}
+ .hero{background-image:linear-gradient(0deg,#123e34 0%,transparent 27%),url(shield.svg?v=5);background-position:top center,top right;background-size:100% 42vw,112% 42vw;background-repeat:no-repeat;padding-top:40vw}
  .hero p,.hero h1{max-width:none}
  .hero h1 span{display:inline}
  .hero p{font-size:14px}
