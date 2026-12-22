@@ -4,8 +4,8 @@
   "start_url": "./index.html",
   "display": "fullscreen",
   "orientation": "portrait-primary",
-  "background_color": "#0A0A0F",
-  "theme_color": "#00FF88",
+  "background_color": "#100f18",
+  "theme_color": "#171622",
   "icons": [
     {
       "src": "https://cdn-icons-png.flaticon.com/512/2092/2092663.png",

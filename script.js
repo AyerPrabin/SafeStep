@@ -1,59 +1,59 @@
-const CHARACTER={name:"ECHO",role:"Mission Handler",avatar:"",fallback:"🛰️"};
-const HOME_LINE="Operator, this is ECHO. Every mission is a live exercise. Drag, click, build, defend. Stay sharp.";
+const CHARACTER={name:"ECHO",role:"Mission Handler",avatar:"",fallback:""};
+
 
 /* ============================================================
    MISSION DATA (all 15)
    ============================================================ */
 const LEVELS=[
- {icon:"🔑",title:"Credential Forge",diff:"beginner",gameType:"forge",desc:"Build a password live.",modeLabel:"PASSWORD FORGE",objective:"Forge a password that hits all 5 requirements",howTo:"Tap keys to build. Strength meter rises as you meet requirements.",brief:"Weak credentials are exploited first. Forge one that holds.",takeaway:"Strong, unique passwords are your first line of defence.",
+ {icon:"key-round",title:"Credential Forge",diff:"beginner",gameType:"forge",desc:"Build a password live.",modeLabel:"PASSWORD FORGE",objective:"Forge a password that hits all 5 requirements",howTo:"Tap keys to build. Strength meter rises as you meet requirements.",brief:"Weak credentials are exploited first. Forge one that holds.",takeaway:"Strong, unique passwords are your first line of defence.",
   reqs:[{id:"len",label:"At least 12 characters",test:p=>p.length>=12},{id:"upper",label:"Includes uppercase",test:p=>/[A-Z]/.test(p)},{id:"lower",label:"Includes lowercase",test:p=>/[a-z]/.test(p)},{id:"num",label:"Includes a number",test:p=>/[0-9]/.test(p)},{id:"sym",label:"Includes a symbol",test:p=>/[^A-Za-z0-9]/.test(p)}],
-  keyRows:[{title:"GOOD CHARACTERS",keys:["g","r","i","f","f","i","n","f","o","r","e","s","t","z","e","b","r","a","M","K","Q","R","X","T","4","7","2","9","!","#","&","%","$","@"]},{title:"⚠ WEAK (HURTS)",keys:["password","123456","qwerty","admin","myname"],bad:true}]},
+  keyRows:[{title:"GOOD CHARACTERS",keys:["g","r","i","f","f","i","n","f","o","r","e","s","t","z","e","b","r","a","M","K","Q","R","X","T","4","7","2","9","!","#","&","%","$","@"]},{title:" WEAK (HURTS)",keys:["password","123456","qwerty","admin","myname"],bad:true}]},
 
- {icon:"🎣",title:"Phish Hunt",diff:"beginner",gameType:"scan",desc:"Click the suspicious parts of a phishing email.",modeLabel:"THREAT SCAN",objective:"Find every red flag in this email",howTo:"Click suspicious parts. Correct hits glow green.",brief:"A phishing email just landed. Identify every hostile element.",takeaway:"Phishing runs on urgency and fake senders.",maxMisses:3,
+ {icon:"mail",title:"Phish Hunt",diff:"beginner",gameType:"scan",desc:"Click the suspicious parts of a phishing email.",modeLabel:"THREAT SCAN",objective:"Find every red flag in this email",howTo:"Click suspicious parts. Correct hits glow green.",brief:"A phishing email just landed. Identify every hostile element.",takeaway:"Phishing runs on urgency and fake senders.",maxMisses:3,
   mock:{type:"email",from:'<span class="threat" data-id="domain">support@amaz0n-deliveries.net</span>',to:"you@example.com",subject:'<span class="threat" data-id="urgency">URGENT: Your account closes in 24 HOURS!</span>',body:'<p>We detected <span class="threat" data-id="vague">unusual activity</span>. Verify your details <span class="threat" data-id="urgency2">within 24 hours</span>.</p><p>Click <span class="threat" data-id="link">http://amaz0n-secure-login.ru/verify</span> and provide <span class="threat" data-id="creds">password and card number</span>.</p>'},
   threats:[{id:"domain",label:"Fake sender domain"},{id:"urgency",label:"Fake urgency subject"},{id:"urgency2",label:"Deadline pressure"},{id:"vague",label:"Vague 'unusual activity'"},{id:"link",label:"Suspicious URL"},{id:"creds",label:"Asks for password/card"}]},
 
- {icon:"📶",title:"Hostile Networks",diff:"beginner",gameType:"sort",desc:"Sort Wi-Fi networks: trusted or hostile?",modeLabel:"SORT & DROP",objective:"Sort every Wi-Fi network correctly",howTo:"Drag each network into TRUSTED or HOSTILE.",brief:"Two access points are broadcasting near-identical names. Sort genuine from impostor.",takeaway:"Confirm real Wi-Fi names with staff. Use VPN on public networks.",
+ {icon:"wifi",title:"Hostile Networks",diff:"beginner",gameType:"sort",desc:"Sort Wi-Fi networks: trusted or hostile?",modeLabel:"SORT & DROP",objective:"Sort every Wi-Fi network correctly",howTo:"Drag each network into TRUSTED or HOSTILE.",brief:"Two access points are broadcasting near-identical names. Sort genuine from impostor.",takeaway:"Confirm real Wi-Fi names with staff. Use VPN on public networks.",
   bins:{safe:"TRUSTED",risk:"HOSTILE"},items:[{t:"Starbucks_Guest",cat:"safe"},{t:"Starbucks-FREE-WiFi-Fast",cat:"risk"},{t:"BTHub-AC4F",cat:"safe"},{t:"BT_Free_Public_WiFi",cat:"risk"},{t:"Airport_Free_WiFi",cat:"safe"},{t:"FREE Airport WiFi - LOGIN",cat:"risk"},{t:"Hilton-Lobby",cat:"safe"},{t:"Hilton_HOTEL_FREE",cat:"risk"}]},
 
- {icon:"📷",title:"Data Leak Control",diff:"beginner",gameType:"sort",desc:"Decide what's safe to post.",modeLabel:"SORT & DROP",objective:"Sort every post into SAFE or RISKY",howTo:"Posts about travel plans, documents = DATA LEAK.",brief:"Civilian targets are about to leak personal data. Triage before posting.",takeaway:"What you post is data. Share less.",
-  bins:{safe:"SAFE TO POST",risk:"DATA LEAK"},items:[{t:"📸 Photo of my coffee",cat:"safe"},{t:"✈️ Photo of boarding pass",cat:"risk"},{t:"🏠 Off to Spain 2 weeks — house empty",cat:"risk"},{t:"🎨 Finished my painting",cat:"safe"},{t:"💬 My first pet + mum's maiden name",cat:"risk"},{t:"🌅 Sunrise from my window",cat:"safe"},{t:"📄 Pic of my new passport data",cat:"risk"},{t:"🍳 New recipe tonight",cat:"safe"}]},
+ {icon:"camera",title:"Data Leak Control",diff:"beginner",gameType:"sort",desc:"Decide what's safe to post.",modeLabel:"SORT & DROP",objective:"Sort every post into SAFE or RISKY",howTo:"Posts about travel plans, documents = DATA LEAK.",brief:"Civilian targets are about to leak personal data. Triage before posting.",takeaway:"What you post is data. Share less.",
+  bins:{safe:"SAFE TO POST",risk:"DATA LEAK"},items:[{t:"Photo of my coffee",cat:"safe"},{t:"Photo of boarding pass",cat:"risk"},{t:"Off to Spain 2 weeks — house empty",cat:"risk"},{t:"Finished my painting",cat:"safe"},{t:"My first pet + mum's maiden name",cat:"risk"},{t:"Sunrise from my window",cat:"safe"},{t:"Pic of my new passport data",cat:"risk"},{t:"New recipe tonight",cat:"safe"}]},
 
- {icon:"🔐",title:"Lock & Key",diff:"beginner",gameType:"sort",desc:"Sort device-security habits.",modeLabel:"SORT & DROP",objective:"Sort each habit as SECURE or EXPOSED",howTo:"A locked, auto-locking, trackable device is secure. Unlocked phone on a table = exposed.",brief:"A lost phone is a goldmine. Lock down habits before disaster.",takeaway:"Your phone holds your digital life. Lock screen + auto-lock + find my device = safety.",
-  bins:{safe:"SECURE",risk:"EXPOSED"},items:[{t:"🔢 6-digit PIN or longer",cat:"safe"},{t:"🚫 No lock screen",cat:"risk"},{t:"👆 Fingerprint enabled",cat:"safe"},{t:"⏱️ Auto-lock after 30s",cat:"safe"},{t:"🪑 Phone unlocked on café table",cat:"risk"},{t:"📍 Find My Device on",cat:"safe"},{t:"🗒️ PIN on sticky note on case",cat:"risk"},{t:"🔓 Sharing PIN with friends",cat:"risk"}]},
+ {icon:"lock-keyhole",title:"Lock & Key",diff:"beginner",gameType:"sort",desc:"Sort device-security habits.",modeLabel:"SORT & DROP",objective:"Sort each habit as SECURE or EXPOSED",howTo:"A locked, auto-locking, trackable device is secure. Unlocked phone on a table = exposed.",brief:"A lost phone is a goldmine. Lock down habits before disaster.",takeaway:"Your phone holds your digital life. Lock screen + auto-lock + find my device = safety.",
+  bins:{safe:"SECURE",risk:"EXPOSED"},items:[{t:"6-digit PIN or longer",cat:"safe"},{t:"No lock screen",cat:"risk"},{t:"Fingerprint enabled",cat:"safe"},{t:"Auto-lock after 30s",cat:"safe"},{t:"Phone unlocked on café table",cat:"risk"},{t:"Find My Device on",cat:"safe"},{t:"PIN on sticky note on case",cat:"risk"},{t:"Sharing PIN with friends",cat:"risk"}]},
 
- {icon:"🔒",title:"Account Defender",diff:"intermediate",gameType:"defend",desc:"Allow legitimate logins. Block hostile.",modeLabel:"DEFEND",objective:"Handle 8 login attempts correctly",howTo:"Tap ALLOW on legit. BLOCK on hostile. Watch the timer.",brief:"2FA enabled. Hostile attempts incoming. Hold the line.",takeaway:"2FA means password alone can't unlock your account.",maxMisses:3,timer:8,
-  alerts:[{icon:"📱",title:"Login · Your iPhone · London",msg:"Code at 7:42 PM from known device.",legit:true,why:"Your device, your city, normal hours.",allowLabel:"ALLOW",blockLabel:"BLOCK"},{icon:"💻",title:"Login · Unknown PC · Nigeria",msg:"New device requesting access.",legit:false,why:"Unknown device, never been there.",allowLabel:"ALLOW",blockLabel:"BLOCK"},{icon:"📲",title:"Login · Your phone · Café Wi-Fi",msg:"Standard 2FA code.",legit:true,why:"Your device on known network.",allowLabel:"ALLOW",blockLabel:"BLOCK"},{icon:"⚠️",title:"Login · Tor browser · IP masked",msg:"Anonymized access request.",legit:false,why:"Anonymized traffic = hostile.",allowLabel:"ALLOW",blockLabel:"BLOCK"},{icon:"💼",title:"Login · Your work laptop · Office",msg:"Mid-day from usual workplace.",legit:true,why:"Your device, your office.",allowLabel:"ALLOW",blockLabel:"BLOCK"},{icon:"🤖",title:"Login · 3 AM · Unknown device",msg:"Automated tool requesting code.",legit:false,why:"3 AM + unknown + scripted = attack.",allowLabel:"ALLOW",blockLabel:"BLOCK"},{icon:"🛰️",title:"Login · Your tablet · Home",msg:"You're signing in from the sofa.",legit:true,why:"Your tablet, your home.",allowLabel:"ALLOW",blockLabel:"BLOCK"},{icon:"🚨",title:"'Read me the 2FA code'",msg:"'Hi, fraud team here...'",legit:false,why:"Banks NEVER ask for codes.",allowLabel:"ALLOW",blockLabel:"BLOCK"}]},
+ {icon:"shield-check",title:"Account Defender",diff:"intermediate",gameType:"defend",desc:"Allow legitimate logins. Block hostile.",modeLabel:"DEFEND",objective:"Handle 8 login attempts correctly",howTo:"Tap ALLOW on legit. BLOCK on hostile. Watch the timer.",brief:"2FA enabled. Hostile attempts incoming. Hold the line.",takeaway:"2FA means password alone can't unlock your account.",maxMisses:3,timer:8,
+  alerts:[{icon:"!",title:"Login · Your iPhone · London",msg:"Code at 7:42 PM from known device.",legit:true,why:"Your device, your city, normal hours.",allowLabel:"ALLOW",blockLabel:"BLOCK"},{icon:"!",title:"Login · Unknown PC · Nigeria",msg:"New device requesting access.",legit:false,why:"Unknown device, never been there.",allowLabel:"ALLOW",blockLabel:"BLOCK"},{icon:"!",title:"Login · Your phone · Café Wi-Fi",msg:"Standard 2FA code.",legit:true,why:"Your device on known network.",allowLabel:"ALLOW",blockLabel:"BLOCK"},{icon:"!",title:"Login · Tor browser · IP masked",msg:"Anonymized access request.",legit:false,why:"Anonymized traffic = hostile.",allowLabel:"ALLOW",blockLabel:"BLOCK"},{icon:"!",title:"Login · Your work laptop · Office",msg:"Mid-day from usual workplace.",legit:true,why:"Your device, your office.",allowLabel:"ALLOW",blockLabel:"BLOCK"},{icon:"!",title:"Login · 3 AM · Unknown device",msg:"Automated tool requesting code.",legit:false,why:"3 AM + unknown + scripted = attack.",allowLabel:"ALLOW",blockLabel:"BLOCK"},{icon:"!",title:"Login · Your tablet · Home",msg:"You're signing in from the sofa.",legit:true,why:"Your tablet, your home.",allowLabel:"ALLOW",blockLabel:"BLOCK"},{icon:"!",title:"'Read me the 2FA code'",msg:"'Hi, fraud team here...'",legit:false,why:"Banks NEVER ask for codes.",allowLabel:"ALLOW",blockLabel:"BLOCK"}]},
 
- {icon:"🛒",title:"Front Operations",diff:"intermediate",gameType:"scan",desc:"Click red flags on a fake shop.",modeLabel:"THREAT SCAN",objective:"Find every red flag",howTo:"Scan the storefront. Click pricing, contact, anything off.",brief:"A fake shop is targeting bargain hunters. Spot the flags.",takeaway:"If a deal seems too good, it usually is.",maxMisses:3,
-  mock:{type:"site",title:'<span class="threat" data-id="brand">★ MEGA-DEALS-247 ★</span>',body:'<p>📱 iPhone — Sealed!<br>Price: <span class="threat" data-id="price">£899 £149 (84% OFF!)</span><br>Payment: <span class="threat" data-id="pay">Bank transfer only.</span><br>Shipping: <span class="threat" data-id="ship">Pay first, we\'ll ship after.</span><br>Reviews: <span class="threat" data-id="rev">⭐⭐⭐⭐⭐ AMAZING!</span><br>Contact: <span class="threat" data-id="contact">WhatsApp only.</span><br>Returns: <span class="threat" data-id="ret">All sales final.</span></p>'},
+ {icon:"shopping-cart",title:"Front Operations",diff:"intermediate",gameType:"scan",desc:"Click red flags on a fake shop.",modeLabel:"THREAT SCAN",objective:"Find every red flag",howTo:"Scan the storefront. Click pricing, contact, anything off.",brief:"A fake shop is targeting bargain hunters. Spot the flags.",takeaway:"If a deal seems too good, it usually is.",maxMisses:3,
+  mock:{type:"site",title:'<span class="threat" data-id="brand">★ MEGA-DEALS-247 ★</span>',body:'<p> iPhone — Sealed!<br>Price: <span class="threat" data-id="price">£899 £149 (84% OFF!)</span><br>Payment: <span class="threat" data-id="pay">Bank transfer only.</span><br>Shipping: <span class="threat" data-id="ship">Pay first, we\'ll ship after.</span><br>Reviews: <span class="threat" data-id="rev">5/5 AMAZING!</span><br>Contact: <span class="threat" data-id="contact">WhatsApp only.</span><br>Returns: <span class="threat" data-id="ret">All sales final.</span></p>'},
   threats:[{id:"brand",label:"Made-up brand name"},{id:"price",label:"Unrealistic price drop"},{id:"pay",label:"Bank transfer only"},{id:"ship",label:"Pay first, no confirmation"},{id:"rev",label:"Generic reviews"},{id:"contact",label:"No real contact"},{id:"ret",label:"No refunds"}]},
 
- {icon:"📱",title:"Permissions Audit",diff:"intermediate",gameType:"sort",desc:"Decide what each app really needs.",modeLabel:"SORT & DROP",objective:"Sort each request as ALLOW or DENY",howTo:"A flashlight asking for contacts? Deny.",brief:"Civilian devices are leaking access. Audit each permission.",takeaway:"Apps should only get permissions they truly need.",
-  bins:{safe:"ALLOW",risk:"DENY"},items:[{t:"🔦 Flashlight wants contacts",cat:"risk"},{t:"📸 Camera wants camera",cat:"safe"},{t:"🗺️ Maps wants location",cat:"safe"},{t:"🧮 Calculator wants microphone",cat:"risk"},{t:"💬 Messenger wants contacts",cat:"safe"},{t:"🎮 Free game wants call logs",cat:"risk"},{t:"☁️ Weather wants location",cat:"safe"},{t:"📝 Notes wants camera roll",cat:"risk"}]},
+ {icon:"smartphone",title:"Permissions Audit",diff:"intermediate",gameType:"sort",desc:"Decide what each app really needs.",modeLabel:"SORT & DROP",objective:"Sort each request as ALLOW or DENY",howTo:"A flashlight asking for contacts? Deny.",brief:"Civilian devices are leaking access. Audit each permission.",takeaway:"Apps should only get permissions they truly need.",
+  bins:{safe:"ALLOW",risk:"DENY"},items:[{t:"Flashlight wants contacts",cat:"risk"},{t:"Camera wants camera",cat:"safe"},{t:"Maps wants location",cat:"safe"},{t:"Calculator wants microphone",cat:"risk"},{t:"Messenger wants contacts",cat:"safe"},{t:"Free game wants call logs",cat:"risk"},{t:"Weather wants location",cat:"safe"},{t:"Notes wants camera roll",cat:"risk"}]},
 
- {icon:"⚙️",title:"Patch Protocol",diff:"intermediate",gameType:"defend",desc:"Approve real updates. Reject fake.",modeLabel:"DEFEND",objective:"Handle 8 update prompts correctly",howTo:"INSTALL legit OS patches. BLOCK fake ones.",brief:"Mix of real and fake updates. Patch the real, kill the malicious.",takeaway:"Updates patch security flaws. Install promptly.",maxMisses:3,timer:9,
-  alerts:[{icon:"📱",title:"iOS Software Update",msg:"iOS 18.2 from Apple. Security fixes.",legit:true,why:"Official OS update.",blockLabel:"BLOCK",allowLabel:"INSTALL"},{icon:"⚠️",title:"YOUR PC IS INFECTED",msg:"Flashing pop-up. 'Critical!'",legit:false,why:"Browser scareware.",blockLabel:"BLOCK",allowLabel:"INSTALL"},{icon:"💻",title:"Windows Update",msg:"Security patch for Defender.",legit:true,why:"Standard OS patch.",blockLabel:"BLOCK",allowLabel:"INSTALL"},{icon:"🎁",title:"FreeCodec.exe",msg:"Email attachment. 'Update your video player'",legit:false,why:"Unsolicited .exe = malware.",blockLabel:"BLOCK",allowLabel:"INSTALL"},{icon:"🛡️",title:"Chrome Browser Update",msg:"From Google: latest stable.",legit:true,why:"Official browser update.",blockLabel:"BLOCK",allowLabel:"INSTALL"},{icon:"🪟",title:"Update Flash",msg:"Flash hasn't existed for years.",legit:false,why:"Flash is dead, malware bait.",blockLabel:"BLOCK",allowLabel:"INSTALL"},{icon:"📲",title:"WhatsApp Update",msg:"Via official Play Store.",legit:true,why:"Official app store.",blockLabel:"BLOCK",allowLabel:"INSTALL"},{icon:"📧",title:"Your bank update overdue",msg:"Bank app links emailed.",legit:false,why:"Banks don't email links.",blockLabel:"BLOCK",allowLabel:"INSTALL"}]},
+ {icon:"refresh-cw",title:"Patch Protocol",diff:"intermediate",gameType:"defend",desc:"Approve real updates. Reject fake.",modeLabel:"DEFEND",objective:"Handle 8 update prompts correctly",howTo:"INSTALL legit OS patches. BLOCK fake ones.",brief:"Mix of real and fake updates. Patch the real, kill the malicious.",takeaway:"Updates patch security flaws. Install promptly.",maxMisses:3,timer:9,
+  alerts:[{icon:"!",title:"iOS Software Update",msg:"iOS 18.2 from Apple. Security fixes.",legit:true,why:"Official OS update.",blockLabel:"BLOCK",allowLabel:"INSTALL"},{icon:"!",title:"YOUR PC IS INFECTED",msg:"Flashing pop-up. 'Critical!'",legit:false,why:"Browser scareware.",blockLabel:"BLOCK",allowLabel:"INSTALL"},{icon:"!",title:"Windows Update",msg:"Security patch for Defender.",legit:true,why:"Standard OS patch.",blockLabel:"BLOCK",allowLabel:"INSTALL"},{icon:"!",title:"FreeCodec.exe",msg:"Email attachment. 'Update your video player'",legit:false,why:"Unsolicited .exe = malware.",blockLabel:"BLOCK",allowLabel:"INSTALL"},{icon:"!",title:"Chrome Browser Update",msg:"From Google: latest stable.",legit:true,why:"Official browser update.",blockLabel:"BLOCK",allowLabel:"INSTALL"},{icon:"!",title:"Update Flash",msg:"Flash hasn't existed for years.",legit:false,why:"Flash is dead, malware bait.",blockLabel:"BLOCK",allowLabel:"INSTALL"},{icon:"!",title:"WhatsApp Update",msg:"Via official Play Store.",legit:true,why:"Official app store.",blockLabel:"BLOCK",allowLabel:"INSTALL"},{icon:"!",title:"Your bank update overdue",msg:"Bank app links emailed.",legit:false,why:"Banks don't email links.",blockLabel:"BLOCK",allowLabel:"INSTALL"}]},
 
- {icon:"📞",title:"Social Engineering",diff:"intermediate",gameType:"scan",desc:"Click manipulation tactics in a scam call.",modeLabel:"THREAT SCAN",objective:"Find every manipulation tactic",howTo:"Read the transcript. Click lines using pressure, fear, demands.",brief:"Scammer mid-pitch with a civilian. Mark every tactic.",takeaway:"Real orgs never pressure you for codes.",maxMisses:3,
-  mock:{type:"call",title:"☎️ INCOMING CALL · Unknown",body:'<p><b>Caller:</b> Hello, fraud team. <span class="threat" data-id="urgency">Minutes to stop a payment.</span></p><p><span class="threat" data-id="fear">Lose everything in the account.</span></p><p><span class="threat" data-id="code">Read me your 6-digit code.</span></p><p><b>You:</b> Can I hang up and call back?</p><p><span class="threat" data-id="noverify">No. Stay on line.</span></p><p><span class="threat" data-id="movemoney">Move funds to a safe account.</span></p><p><span class="threat" data-id="secrecy">Tell nobody, not even bank staff.</span></p>'},
+ {icon:"phone",title:"Social Engineering",diff:"intermediate",gameType:"scan",desc:"Click manipulation tactics in a scam call.",modeLabel:"THREAT SCAN",objective:"Find every manipulation tactic",howTo:"Read the transcript. Click lines using pressure, fear, demands.",brief:"Scammer mid-pitch with a civilian. Mark every tactic.",takeaway:"Real orgs never pressure you for codes.",maxMisses:3,
+  mock:{type:"call",title:" INCOMING CALL · Unknown",body:'<p><b>Caller:</b> Hello, fraud team. <span class="threat" data-id="urgency">Minutes to stop a payment.</span></p><p><span class="threat" data-id="fear">Lose everything in the account.</span></p><p><span class="threat" data-id="code">Read me your 6-digit code.</span></p><p><b>You:</b> Can I hang up and call back?</p><p><span class="threat" data-id="noverify">No. Stay on line.</span></p><p><span class="threat" data-id="movemoney">Move funds to a safe account.</span></p><p><span class="threat" data-id="secrecy">Tell nobody, not even bank staff.</span></p>'},
   threats:[{id:"urgency",label:"Manufactured urgency"},{id:"fear",label:"Fear tactic"},{id:"code",label:"Asking for 2FA code"},{id:"noverify",label:"Refusing to let you verify"},{id:"movemoney",label:"Safe account transfer"},{id:"secrecy",label:"Demand for secrecy"}]},
 
- {icon:"💾",title:"Hostage Recovery",diff:"advanced",gameType:"sort",desc:"Build a 3-2-1 backup strategy.",modeLabel:"SORT & DROP",objective:"Sort as SAFE or RISKY",howTo:"Goal: 3 copies, 2 media types, 1 offsite.",brief:"Ransomware sweeping. Build backup strategy that makes ransom powerless.",takeaway:"Regular, separate backups = safety net against ransomware.",
-  bins:{safe:"SAFE BACKUP",risk:"RISKY"},items:[{t:"💿 External drive (unplugged)",cat:"safe"},{t:"☁️ Cloud with versioning",cat:"safe"},{t:"📁 Another folder on same PC",cat:"risk"},{t:"🏢 Offsite at family house",cat:"safe"},{t:"💻 Constantly-connected network drive",cat:"risk"},{t:"📨 Emailed file once",cat:"risk"},{t:"🔄 Monthly encrypted cloud",cat:"safe"},{t:"🤞 'Will back up if something happens'",cat:"risk"}]},
+ {icon:"hard-drive",title:"Hostage Recovery",diff:"advanced",gameType:"sort",desc:"Build a 3-2-1 backup strategy.",modeLabel:"SORT & DROP",objective:"Sort as SAFE or RISKY",howTo:"Goal: 3 copies, 2 media types, 1 offsite.",brief:"Ransomware sweeping. Build backup strategy that makes ransom powerless.",takeaway:"Regular, separate backups = safety net against ransomware.",
+  bins:{safe:"SAFE BACKUP",risk:"RISKY"},items:[{t:"External drive (unplugged)",cat:"safe"},{t:"Cloud with versioning",cat:"safe"},{t:"Another folder on same PC",cat:"risk"},{t:"Offsite at family house",cat:"safe"},{t:"Constantly-connected network drive",cat:"risk"},{t:"Emailed file once",cat:"risk"},{t:"Monthly encrypted cloud",cat:"safe"},{t:"'Will back up if something happens'",cat:"risk"}]},
 
- {icon:"🪪",title:"Identity Defense",diff:"advanced",gameType:"scan",desc:"Find sensitive data before disposal.",modeLabel:"THREAT SCAN",objective:"Find all sensitive items on this document",howTo:"Click every piece of data an identity thief could use.",brief:"Civilian about to bin an old bank statement. Mark every sensitive detail.",takeaway:"Destroy sensitive documents. Limit what you share.",maxMisses:3,
-  mock:{type:"doc",title:"📄 BANK STATEMENT",body:'<p><b>NORTH-WEST BANK</b><br>Holder: <span class="threat" data-id="name">Sarah Margaret Williams</span><br>Address: <span class="threat" data-id="addr">14 Linden Ave, Manchester</span><br>Account: <span class="threat" data-id="acc">3045 8821 0017 6629</span><br>Sort: <span class="threat" data-id="sort">04-21-09</span><br>DOB: <span class="threat" data-id="dob">12/03/1985</span><br>NI: <span class="threat" data-id="ni">JT 99 34 21 C</span><br>Signature: <span class="threat" data-id="sig">S.M. Williams</span></p>'},
+ {icon:"id-card",title:"Identity Defense",diff:"advanced",gameType:"scan",desc:"Find sensitive data before disposal.",modeLabel:"THREAT SCAN",objective:"Find all sensitive items on this document",howTo:"Click every piece of data an identity thief could use.",brief:"Civilian about to bin an old bank statement. Mark every sensitive detail.",takeaway:"Destroy sensitive documents. Limit what you share.",maxMisses:3,
+  mock:{type:"doc",title:" BANK STATEMENT",body:'<p><b>NORTH-WEST BANK</b><br>Holder: <span class="threat" data-id="name">Sarah Margaret Williams</span><br>Address: <span class="threat" data-id="addr">14 Linden Ave, Manchester</span><br>Account: <span class="threat" data-id="acc">3045 8821 0017 6629</span><br>Sort: <span class="threat" data-id="sort">04-21-09</span><br>DOB: <span class="threat" data-id="dob">12/03/1985</span><br>NI: <span class="threat" data-id="ni">JT 99 34 21 C</span><br>Signature: <span class="threat" data-id="sig">S.M. Williams</span></p>'},
   threats:[{id:"name",label:"Full name"},{id:"addr",label:"Home address"},{id:"acc",label:"Account number"},{id:"sort",label:"Sort code"},{id:"dob",label:"DOB"},{id:"ni",label:"National Insurance number"},{id:"sig",label:"Signature"}]},
 
- {icon:"🏠",title:"Perimeter: Smart Home",diff:"advanced",gameType:"sort",desc:"Configure each device. Lock the perimeter.",modeLabel:"SORT & DROP",objective:"Sort settings as SECURE or UNSAFE",howTo:"Lock the perimeter with real defensive doctrine.",brief:"Smart home is open. Configure every device with discipline.",takeaway:"Smart devices are small computers. Change defaults. Keep updated.",
-  bins:{safe:"SECURE",risk:"UNSAFE"},items:[{t:"🔑 Changed camera default password",cat:"safe"},{t:"🔓 Default password on doorbell",cat:"risk"},{t:"🔄 Auto-updates enabled",cat:"safe"},{t:"📡 Devices on separate guest network",cat:"safe"},{t:"🌐 Smart bulb on work network",cat:"risk"},{t:"🎙️ Mic muted for private chat",cat:"safe"},{t:"♾️ Firmware not updated in 3 years",cat:"risk"},{t:"🚪 Smart lock with weak 4-digit PIN",cat:"risk"}]},
+ {icon:"house",title:"Perimeter: Smart Home",diff:"advanced",gameType:"sort",desc:"Configure each device. Lock the perimeter.",modeLabel:"SORT & DROP",objective:"Sort settings as SECURE or UNSAFE",howTo:"Lock the perimeter with real defensive doctrine.",brief:"Smart home is open. Configure every device with discipline.",takeaway:"Smart devices are small computers. Change defaults. Keep updated.",
+  bins:{safe:"SECURE",risk:"UNSAFE"},items:[{t:"Changed camera default password",cat:"safe"},{t:"Default password on doorbell",cat:"risk"},{t:"Auto-updates enabled",cat:"safe"},{t:"Devices on separate guest network",cat:"safe"},{t:"Smart bulb on work network",cat:"risk"},{t:"Mic muted for private chat",cat:"safe"},{t:"Firmware not updated in 3 years",cat:"risk"},{t:"Smart lock with weak 4-digit PIN",cat:"risk"}]},
 
- {icon:"👣",title:"Footprint Discipline",diff:"advanced",gameType:"sort",desc:"Triage your digital footprint.",modeLabel:"SORT & DROP",objective:"Sort each habit as KEEP or PURGE",howTo:"Apply everything you've learned. Cut the leaks.",brief:"Final exercise. Triage every habit. Cut the leaks.",takeaway:"Everything online leaves a trail. Review privacy quarterly.",
-  bins:{safe:"KEEP (GOOD)",risk:"PURGE (LEAK)"},items:[{t:"🔒 Private social accounts",cat:"safe"},{t:"📣 Full birthday + city public",cat:"risk"},{t:"🛡️ Using VPN on public Wi-Fi",cat:"safe"},{t:"🗑️ Old accounts never deleted",cat:"risk"},{t:"🔁 Review privacy quarterly",cat:"safe"},{t:"🤳 Geotagging every photo",cat:"risk"},{t:"📭 Burner emails for sign-ups",cat:"safe"},{t:"💬 Real details in fun quizzes",cat:"risk"}]},
+ {icon:"footprints",title:"Footprint Discipline",diff:"advanced",gameType:"sort",desc:"Triage your digital footprint.",modeLabel:"SORT & DROP",objective:"Sort each habit as KEEP or PURGE",howTo:"Apply everything you've learned. Cut the leaks.",brief:"Final exercise. Triage every habit. Cut the leaks.",takeaway:"Everything online leaves a trail. Review privacy quarterly.",
+  bins:{safe:"KEEP (GOOD)",risk:"PURGE (LEAK)"},items:[{t:"Private social accounts",cat:"safe"},{t:"Full birthday + city public",cat:"risk"},{t:"Using VPN on public Wi-Fi",cat:"safe"},{t:"Old accounts never deleted",cat:"risk"},{t:"Review privacy quarterly",cat:"safe"},{t:"Geotagging every photo",cat:"risk"},{t:"Burner emails for sign-ups",cat:"safe"},{t:"Real details in fun quizzes",cat:"risk"}]},
 
- {icon:"🚨",title:"Breach Response",diff:"advanced",gameType:"defend",desc:"Your data leaked. Take right actions.",modeLabel:"DEFEND",objective:"Handle 8 post-breach steps",howTo:"ACT on correct steps, IGNORE the traps.",brief:"Data surfaced in breach. Walk them through response.",takeaway:"Change password, 2FA, watch accounts. Ignore panic.",maxMisses:3,timer:9,
-  alerts:[{icon:"🔑",title:"Change password on breached site",msg:"New unique password immediately.",legit:true,why:"First move after breach.",allowLabel:"ACT NOW",blockLabel:"IGNORE"},{icon:"♻️",title:"Reuse same password everywhere",msg:"Easier to remember.",legit:false,why:"Reuse = one breach becomes many.",allowLabel:"ACT NOW",blockLabel:"IGNORE"},{icon:"🔒",title:"Turn on 2FA",msg:"Add login security layer.",legit:true,why:"Blocks attackers even with password.",allowLabel:"ACT NOW",blockLabel:"IGNORE"},{icon:"🎣",title:"Click 'free credit monitoring' link",msg:"Email after breach news.",legit:false,why:"Breaches attract phishing.",allowLabel:"ACT NOW",blockLabel:"IGNORE"},{icon:"🔎",title:"Check haveibeenpwned",msg:"See what else exposed.",legit:true,why:"Know full exposure to secure.",allowLabel:"ACT NOW",blockLabel:"IGNORE"},{icon:"💸",title:"Pay unlock fee",msg:"Email: 'Pay £50 or deleted'",legit:false,why:"Extortion funds crime.",allowLabel:"ACT NOW",blockLabel:"IGNORE"},{icon:"🔁",title:"Change passwords where you reused it",msg:"Close all those doors.",legit:true,why:"Attackers try leaked passwords everywhere.",allowLabel:"ACT NOW",blockLabel:"IGNORE"},{icon:"😱",title:"Panic-delete every account",msg:"'Nuke everything now!'",legit:false,why:"Overreaction loses data.",allowLabel:"ACT NOW",blockLabel:"IGNORE"}]},
+ {icon:"siren",title:"Breach Response",diff:"advanced",gameType:"defend",desc:"Your data leaked. Take right actions.",modeLabel:"DEFEND",objective:"Handle 8 post-breach steps",howTo:"ACT on correct steps, IGNORE the traps.",brief:"Data surfaced in breach. Walk them through response.",takeaway:"Change password, 2FA, watch accounts. Ignore panic.",maxMisses:3,timer:9,
+  alerts:[{icon:"!",title:"Change password on breached site",msg:"New unique password immediately.",legit:true,why:"First move after breach.",allowLabel:"ACT NOW",blockLabel:"IGNORE"},{icon:"!",title:"Reuse same password everywhere",msg:"Easier to remember.",legit:false,why:"Reuse = one breach becomes many.",allowLabel:"ACT NOW",blockLabel:"IGNORE"},{icon:"!",title:"Turn on 2FA",msg:"Add login security layer.",legit:true,why:"Blocks attackers even with password.",allowLabel:"ACT NOW",blockLabel:"IGNORE"},{icon:"!",title:"Click 'free credit monitoring' link",msg:"Email after breach news.",legit:false,why:"Breaches attract phishing.",allowLabel:"ACT NOW",blockLabel:"IGNORE"},{icon:"!",title:"Check haveibeenpwned",msg:"See what else exposed.",legit:true,why:"Know full exposure to secure.",allowLabel:"ACT NOW",blockLabel:"IGNORE"},{icon:"!",title:"Pay unlock fee",msg:"Email: 'Pay £50 or deleted'",legit:false,why:"Extortion funds crime.",allowLabel:"ACT NOW",blockLabel:"IGNORE"},{icon:"!",title:"Change passwords where you reused it",msg:"Close all those doors.",legit:true,why:"Attackers try leaked passwords everywhere.",allowLabel:"ACT NOW",blockLabel:"IGNORE"},{icon:"!",title:"Panic-delete every account",msg:"'Nuke everything now!'",legit:false,why:"Overreaction loses data.",allowLabel:"ACT NOW",blockLabel:"IGNORE"}]},
 ];
 
 const RIGHT_LINES=["Clean work, operator.","Affirmative — exactly right.","Outstanding. Network holds.","Solid. That keeps people safe.","Confirmed secure."];
@@ -191,7 +191,8 @@ function spawnSparkles(layer){
 
 function toggleSound(){
   state.sfxOn = !state.sfxOn;
-  setText('soundBtn', state.sfxOn ? '🔊' : '🔇');
+  setHTML('soundBtn', icon(state.sfxOn ? 'volume-2' : 'volume-x'));
+  $id('soundBtn').setAttribute('aria-pressed', state.sfxOn);
   if(state.sfxOn){ ac(); sfxClick(); }
 }
 document.addEventListener('pointerdown',()=>ac(),{once:true});
@@ -202,7 +203,7 @@ document.addEventListener('pointerdown',()=>ac(),{once:true});
 function avatarHTML(){
   return CHARACTER.avatar
     ? '<img src="'+CHARACTER.avatar+'" alt="'+CHARACTER.name+'">'
-    : '<span aria-hidden="true">'+CHARACTER.fallback+'</span>';
+    : icon('bot');
 }
 
 function applyCharacter(){
@@ -246,24 +247,20 @@ function showScreen(id){
 }
 
 
-function updateLabel(){
-  const g=$id('modeLabel'); if(g) g.style.display='inline-flex';
-  const c=$id('progChip'); if(c) c.style.display='inline-block';
-}
-
 function goHome(){
   clearInterval(typeTimer);
   if(state.current && state.current.cleanup) state.current.cleanup();
   state.current=null;
   renderMissions(); showScreen('gen-home');
-  updateLabel();
   updateOverall();
 }
 
 
 function updateOverall(){
   const completedCount = state.completed.length;
-  setText('overallText', `${String(completedCount).padStart(2,'0')}/15`);
+  setText('overallText', `${completedCount} / 15`);
+  $id('fill').style.width = completedCount / LEVELS.length * 100 + '%';
+  setText('startLabel', completedCount === LEVELS.length ? 'Replay training' : completedCount ? 'Continue training' : 'Start training');
   setText('homeStars', Object.values(state.stars).reduce((sum, value) => sum + value, 0));
 }
 
@@ -272,34 +269,38 @@ function tierLabel(d){ return d==='beginner'?'TIER 1':d==='intermediate'?'TIER 2
 function tierName(d){ return d==='beginner'?'TIER 1 · RECRUIT':d==='intermediate'?'TIER 2 · OPERATOR':'TIER 3 · SPECIALIST'; }
 function isUnlocked(i){ return i===0||i===5||i===10||state.completed.includes(i-1)||state.completed.includes(i); }
 
+function icon(name) {
+  return `<svg class="glyph" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+}
+
+document.querySelectorAll('[data-icon]').forEach(el => el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon)));
+const filters = $id('filters');
+filters.addEventListener('click', event => {
+  const choice = event.target.closest('button');
+  if (!choice) return;
+  for (const button of filters.children) button.setAttribute('aria-pressed', button === choice);
+  renderMissions();
+});
+
 function renderMissions(){
   const box = $id('missionGrid');
-  box.innerHTML = '';
+  const difficulty = filters.querySelector('[aria-pressed="true"]').textContent.toLowerCase();
+  box.replaceChildren();
   LEVELS.forEach((lvl, i) => {
+    if (difficulty !== 'all' && lvl.diff !== difficulty) return;
     const unlocked = isUnlocked(i);
     const done = state.completed.includes(i);
-    const starsEarned = state.stars[i] || 0;
-    const card = document.createElement(unlocked ? 'button' : 'div');
-    card.className = 'mcard ' + (unlocked ? (done ? 'live cleared' : 'live') : 'locked');
-    card.style.animationDelay = (i * 0.035) + 's';
-    if(unlocked) card.onclick = () => { sfxClick(); showBrief(i); };
-
-    const starHtml = done
-      ? Array.from({length: 3}, (_, s) => `<span class="${s < starsEarned ? 'stars-on' : 'stars-off'}">★</span>`).join('')
-      : '';
-
-    const statusHtml = !unlocked
-      ? '<span class="mc-stat" style="color:var(--text-faint)">⊘ LOCKED</span>'
-      : done
-        ? `<span class="mc-stat">${starHtml}</span>`
-        : '<span class="mc-stat" style="color:var(--cyan)">▸ ENGAGE</span>';
-
+    const card = document.createElement('button');
+    card.className = 'mission';
+    card.disabled = !unlocked;
+    if (unlocked) card.onclick = () => { sfxClick(); showBrief(i); };
+    const status = done ? `${state.stars[i] || 0}/3 stars` : unlocked ? 'Start' : 'Locked';
     card.innerHTML = `
-      <div class="mc-top"><span class="mc-id">${missionTag(i)}</span><span class="mc-icon">${lvl.icon}</span></div>
-      <div class="mc-title">${lvl.title}</div>
-      <div class="mc-mode">▸ ${lvl.modeLabel}</div>
-      <div class="mc-desc">${lvl.desc}</div>
-      <div class="mc-foot"><span class="tier ${tierClass(lvl.diff)}">${tierLabel(lvl.diff)}</span>${statusHtml}</div>`;
+      <span class="missionHead"><span class="tile">${icon(lvl.icon)}</span>Mission ${pad2(i+1)}
+      <span class="level ${lvl.diff}">${lvl.diff}</span></span>
+      <strong>${lvl.title}</strong>
+      <span class="summary">${lvl.desc}</span>
+      <span class="missionFoot">${lvl.modeLabel}<span>${status} ${icon(unlocked ? 'arrow-right' : 'lock-keyhole')}</span></span>`;
     box.appendChild(card);
   });
 }
@@ -308,7 +309,7 @@ function showBrief(i){
   state.lvl = i;
   const lvl = LEVELS[i];
   setText('briefBarNo', 'MISSION '+pad2(i+1)+' / 15');
-  setText('briefIcon', lvl.icon);
+  setHTML('briefIcon', icon(lvl.icon));
   setText('briefCodename', 'CODENAME :: '+missionTag(i));
   setText('briefTitle', lvl.title);
   setText('briefMode', lvl.modeLabel);
@@ -333,7 +334,7 @@ function openMission(i){
   state.lvl = i;
   state.runStart = Date.now();
   const lvl = LEVELS[i];
-  setText('gameIcon', lvl.icon);
+  setHTML('gameIcon', icon(lvl.icon));
   setText('gameTitle', missionTag(i)+' · '+lvl.title);
   setText('gameSub', tierName(lvl.diff));
   setText('hudScore', '0');
@@ -369,8 +370,7 @@ function endMission(stats){
   else if(stars===1) sfx1Star();
   else sfxFail();
 
-  const badges=['📡','🥉','🎖️','🏆'];
-  setText('doneBadge', badges[Math.min(stars,3)]);
+  setHTML('doneBadge', icon(stars ? 'trophy' : 'rotate-ccw'));
   setText('repStatus', stars>=2?'// MISSION CLEARED':stars>=1?'// MISSION COMPLETE':'// REVIEW ADVISED');
   setText('repRating', stars===3?'Flawless Operation':stars===2?'Mission Cleared':stars===1?'Mission Complete':'Re-run Advised');
   let st=''; for(let s=0;s<3;s++) st+='<span class="'+(s<stars?'stars-on':'stars-off')+'">★</span>';
@@ -572,9 +572,9 @@ function startScan(lvl){
   if(m.type==='email'){
     mockHtml=`<div class="mock"><div class="mock-bar"><div class="mu"><span></span><span></span><span></span></div><span>INBOX</span></div><div class="mock-body"><div class="mock-meta"><div class="mrow"><span class="ml">FROM:</span><span>${m.from}</span></div><div class="mrow"><span class="ml">TO:</span><span>${m.to}</span></div><div class="mrow"><span class="ml">SUBJECT:</span><span>${m.subject}</span></div></div><div class="mock-content">${m.body}</div></div></div>`;
   } else if(m.type==='site'){
-    mockHtml=`<div class="mock"><div class="mock-bar"><div class="mu"><span></span><span></span><span></span></div><span>🔒 ${m.title}</span></div><div class="mock-body"><h3 style="margin-bottom:8px;color:#222;font-family:'Orbitron';">${m.title}</h3><div class="mock-content">${m.body}</div></div></div>`;
+    mockHtml=`<div class="mock"><div class="mock-bar"><div class="mu"><span></span><span></span><span></span></div><span> ${m.title}</span></div><div class="mock-body"><h3 style="margin-bottom:8px;color:#222;font-family:'Orbitron';">${m.title}</h3><div class="mock-content">${m.body}</div></div></div>`;
   } else if(m.type==='call'){
-    mockHtml=`<div class="mock"><div class="mock-bar" style="background:#1d1d1d;color:#ddd;"><div class="mu"><span></span><span></span><span></span></div><span>📞 LIVE TRANSCRIPT</span></div><div class="mock-body"><h4 style="color:#222;margin-bottom:10px;font-family:'Orbitron';">${m.title}</h4><div class="mock-content">${m.body}</div></div></div>`;
+    mockHtml=`<div class="mock"><div class="mock-bar" style="background:#1d1d1d;color:#ddd;"><div class="mu"><span></span><span></span><span></span></div><span> LIVE TRANSCRIPT</span></div><div class="mock-body"><h4 style="color:#222;margin-bottom:10px;font-family:'Orbitron';">${m.title}</h4><div class="mock-content">${m.body}</div></div></div>`;
   } else if(m.type==='doc'){
     mockHtml=`<div class="mock"><div class="mock-bar"><div class="mu"><span></span><span></span><span></span></div><span>${m.title}</span></div><div class="mock-body"><div class="mock-content">${m.body}</div></div></div>`;
   }
@@ -790,8 +790,8 @@ function startDefend(lvl){
         ])
       ]),
       createEl('div',{class:'alert-actions'}, [
-        createEl('button',{class:'alert-btn allow',attrs:{'data-act':'allow'},text:allowLbl}),
-        createEl('button',{class:'alert-btn block',attrs:{'data-act':'block'},text:blockLbl})
+        createEl('button',{class:'alert-btn allow',attrs:{'data-act':'allow'},text:a.allowLabel || 'ALLOW'}),
+        createEl('button',{class:'alert-btn block',attrs:{'data-act':'block'},text:a.blockLabel || 'BLOCK'})
       ])
     ]);
     tracks.textContent=''; tracks.appendChild(el);
@@ -817,7 +817,7 @@ function startDefend(lvl){
       }
       const secs = Math.ceil(remaining/1000);
       setText('hudTimerVal', `${secs}s`);
-      if(secs<lastSec){ lastSec=secs; if(secs<=3){ sfxTick(); sfxHaha(); } }   // urgent tick + clip
+      if(secs<lastSec){ lastSec=secs; if(secs<=3){ sfxTick(); } }   // urgent tick
     },200);
 
     el.querySelectorAll('.alert-btn').forEach(b=>{
@@ -891,7 +891,6 @@ function resetProgress(){
 
 /* ---- init ---- */
 applyCharacter();
-updateLabel();
+
 renderMissions();
 updateOverall();
-typeInto($id('homeCommsLine'),HOME_LINE);
