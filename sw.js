@@ -1,4 +1,4 @@
-const CACHE_NAME = 'safestep-v3';
+const CACHE_NAME = 'safestep-v4';
 const ASSETS = ['./', './favicon.svg', './manrope.woff2', './shield.svg', './index.html', './styles.css', './script.js', './manifest.json', './haha.ogg', './timer.ogg'];
 
 self.addEventListener('install', (e) => {
